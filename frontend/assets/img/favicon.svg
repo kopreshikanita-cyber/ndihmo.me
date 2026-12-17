@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="ndihmo.me">
+  <rect width="48" height="48" rx="12" fill="#C8102E"/>
+  <path d="M24 36.5c-.5 0-1-.2-1.4-.5C15.3 30.2 11 26 11 20.6 11 16.4 14.2 13 18.3 13c2.3 0 4.3 1.1 5.7 2.8 1.4-1.7 3.4-2.8 5.7-2.8 4.1 0 7.3 3.4 7.3 7.6 0 5.4-4.3 9.6-11.6 15.4-.4.3-.9.5-1.4.5z" fill="#fff"/>
+  <path d="M15.5 23.5h5l2-4 3 8 2-4h5" fill="none" stroke="#C8102E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
