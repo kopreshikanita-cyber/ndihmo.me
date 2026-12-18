@@ -181,6 +181,7 @@ final class AdminController
         Response::success($items);
     }
 
+    public function requestDetail(Request $r): void
     {
         $this->admin($r);
         $id = $r->intParam('id');
