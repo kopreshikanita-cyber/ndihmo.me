@@ -1,10 +1,4 @@
 <?php
-/**
- * API Gateway: pika e vetme hyrëse për frontend-in.
- *  - verifikon token-in te auth-service dhe i kalon shërbimeve X-User-* (+ çelësin e brendshëm),
- *  - e drejton çdo kërkesë te shërbimi përkatës,
- *  - nuk i ekspozon kurrë endpoint-et /internal/*.
- */
 
 require_once __DIR__ . '/../shared/bootstrap.php';
 
@@ -16,7 +10,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
     exit;
 }
 
-// prefiksi në gateway => shërbimi
 const GATEWAY_ROUTES = [
     'auth'         => 'auth',
     'users'        => 'user',
@@ -26,7 +19,6 @@ const GATEWAY_ROUTES = [
     'admin'        => 'admin',
 ];
 
-// Endpoint-et pa kyçje: "METODA /rruga" ose me * në fund për prefiks.
 const PUBLIC_ROUTES = [
     'POST /auth/register',
     'POST /auth/login',
@@ -35,7 +27,6 @@ const PUBLIC_ROUTES = [
     'POST /contact',
 ];
 
-// Endpoint-et ku kyçja është opsionale (zotëruesi sheh më shumë të dhëna).
 const OPTIONAL_AUTH_ROUTES = [
     'GET /help/requests',
     'GET /help/requests/*',
@@ -62,7 +53,6 @@ if (preg_match('#(^|/)(internal)(/|$)#i', $path) || strpos($path, '..') !== fals
     throw new ApiException('Endpoint-i nuk u gjet: ' . $request->method . ' ' . $path, 404);
 }
 
-// /contact shkon te admin-service
 if ($path === '/contact') {
     $prefix = 'admin';
     $rest = '/contact';
