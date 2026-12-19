@@ -2,7 +2,8 @@
 
 define('APP_ENV', getenv('NDIHMO_ENV') ?: 'development');
 
-define('BASE_URL', rtrim(getenv('NDIHMO_BASE_URL') ?: 'http://localhost/ndihmo.me', '/'));
+
+define('BASE_URL', rtrim(getenv('NDIHMO_BASE_URL') ?: 'http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/' . basename(dirname(__DIR__, 2)), '/'));
 
 define('DB_HOST', getenv('NDIHMO_DB_HOST') ?: '127.0.0.1');
 define('DB_PORT', (int) (getenv('NDIHMO_DB_PORT') ?: 3306));
